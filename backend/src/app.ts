@@ -15,6 +15,7 @@ import {
   adminCaptureRouter,
 } from "./modules/capture/capture.routes.js";
 import { integrationsRouter } from "./modules/integrations/integrations.routes.js";
+import { paymentsRouter } from "./modules/payments/payments.routes.js";
 
 export function createApp() {
   const app = express();
@@ -60,6 +61,7 @@ export function createApp() {
   app.use("/api/v1/contact", contactsRouter);
   app.use("/api/v1/admin/capture", adminCaptureRouter);
   app.use("/api/v1/admin/integrations", integrationsRouter);
+  app.use("/api/v1/payments", paymentsRouter);
 
   app.get("/health", async (_request, response, next) => {
     try {

@@ -26,6 +26,95 @@ enum ContactStatus {
   CLOSED
 }
 
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELLED
+}
+
+enum PaymentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  REFUNDED
+}
+
+model Order {
+  id        String      @id @default(uuid())
+  userId    String
+  user      User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+  status    OrderStatus @default(PENDING)
+  currency  String      @default("ARS")
+  totalCents Int
+  providerReference String? @unique
+  idempotencyKey String @unique
+  items     OrderItem[]
+  payments  Payment[]
+  refunds   Refund[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, createdAt])
+  @@index([status])
+}
+
+model OrderItem {
+  id          String @id @default(uuid())
+  orderId     String
+  courseId    String
+  title       String
+  unitCents   Int
+  quantity    Int    @default(1)
+  order       Order  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  course      Course @relation(fields: [courseId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([courseId])
+}
+
+model Payment {
+  id                 String        @id @default(uuid())
+  orderId            String
+  provider           String        @default("MERCADO_PAGO")
+  providerPaymentId  String?       @unique
+  status             PaymentStatus @default(PENDING)
+  amountCents        Int
+  currency           String        @default("ARS")
+  rawStatus          String?
+  order              Order         @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  transactions       PaymentWebhookEvent[]
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([orderId])
+  @@index([status])
+}
+
+model PaymentWebhookEvent {
+  id         String   @id @default(uuid())
+  paymentId  String?
+  providerEventId String @unique
+  topic      String
+  payloadHash String
+  processedAt DateTime?
+  payment    Payment? @relation(fields: [paymentId], references: [id], onDelete: Restrict)
+  createdAt  DateTime @default(now())
+
+  @@index([processedAt])
+}
+
+model Refund {
+  id        String   @id @default(uuid())
+  orderId   String
+  amountCents Int
+  reason    String
+  providerRefundId String? @unique
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+}
+
 model Role {
   id          String           @id @default(uuid())
   code        String           @unique
@@ -79,6 +168,7 @@ model User {
   passwordResetTokens   PasswordResetToken[]
   twoFactor             TwoFactor?
   auditLogs             AuditLog[]
+  orders                Order[]
   createdAt             DateTime                @default(now())
   updatedAt             DateTime                @updatedAt
 
@@ -156,7 +246,10 @@ model Course {
   syllabus    Json             @default("[]")
   version     Int              @default(1)
   publishedAt DateTime?
+  priceCents  Int?
+  currency    String           @default("ARS")
   interests   CourseInterest[]
+  orders      OrderItem[]
   createdAt   DateTime         @default(now())
   updatedAt   DateTime         @updatedAt
 

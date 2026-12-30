@@ -16,6 +16,7 @@ Este registro corresponde a la aplicación `frontend` con npm y datos locales. L
 - Backend: autenticación real, registro, sesión HttpOnly, `me`, logout CSRF y recuperación probados.
 - Backend: catálogo público, privacidad de borradores, captación y consulta persistente probados. Administración anónima rechazada.
 - Backend: MFA TOTP y cifrado de secreto probados de forma aislada.
+- Backend: órdenes, pagos, preferencias y webhook Mercado Pago preparados. No se ejecutaron cobros reales ni se validó un proveedor externo sin credenciales.
 - Backend: migración desplegada y comprobada sobre Neon mediante Prisma. `GET /health` respondió 200 con `database: connected`; migración y 404 verificados.
 - Backend: TypeScript y compilación aprobados.
 - Backend: `npm audit` conserva 4 vulnerabilidades altas transitivas de Prisma/config; no se aplicó una actualización automática mayor ni `--force`.

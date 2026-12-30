@@ -2,7 +2,7 @@
 
 Estado parcial: Express y Prisma instalados localmente. El health check real está operativo; autenticación, CRUD y contratos públicos todavía no están implementados end-to-end. Express bajo /api/v1; Zod para entradas, DTO explícitos, OpenAPI versionado. No retornar modelos Prisma completos.
 
-Implementado parcialmente: sesiones reales, Argon2id, logout revocado, CSRF, MFA TOTP administrativo, catálogo público/administrativo, captación y contactos. Mercado Pago, R2, correo y Moodle tienen variables de estado preparadas, no integración activa. Express bajo /api/v1; Zod para entradas, DTO explícitos, OpenAPI versionado. No retornar modelos Prisma completos.
+Implementado parcialmente: sesiones reales, Argon2id, logout revocado, CSRF, MFA TOTP administrativo, catálogo público/administrativo, captación y contactos. Órdenes, pagos y webhook Mercado Pago están preparados con idempotencia y estados persistentes; no se ejecutan cobros reales sin credenciales. R2, correo y Moodle tienen variables de estado preparadas, no integración activa. Express bajo /api/v1; Zod para entradas, DTO explícitos, OpenAPI versionado. No retornar modelos Prisma completos.
 
 | Método y ruta | Permiso | Resultado |
 |---|---|---|

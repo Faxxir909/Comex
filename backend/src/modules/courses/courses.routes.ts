@@ -18,6 +18,8 @@ const courseWriteSchema = z.object({
   categorySlug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   categoryTitle: z.string().trim().min(2).max(120).optional(),
   syllabus: z.array(z.string().trim().min(1)).max(100).default([]),
+  priceCents: z.number().int().positive().nullable().optional(),
+  currency: z.literal("ARS").default("ARS"),
   expectedVersion: z.number().int().positive().optional(),
 });
 
@@ -116,6 +118,8 @@ adminCoursesRouter.post("/", requireCsrf, requirePermission("courses.create"), a
         description: input.description,
         categoryId: category.id,
         syllabus: input.syllabus,
+        priceCents: input.priceCents,
+        currency: input.currency,
       },
     });
     await prisma.auditLog.create({
@@ -167,6 +171,8 @@ adminCoursesRouter.patch("/:id", requireCsrf, requirePermission("courses.update"
         description: input.description,
         categoryId: category.id,
         syllabus: input.syllabus,
+        priceCents: input.priceCents,
+        currency: input.currency,
         version: { increment: 1 },
       },
     });
