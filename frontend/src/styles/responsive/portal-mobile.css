@@ -1,0 +1,62 @@
+@media (max-width: 560px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+  .stats article {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+  }
+  .stats strong {
+    font-size: 25px;
+  }
+  .portal-content .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .portal-content .page-heading h1 {
+    font-size: 29px;
+  }
+  .portal-topbar {
+    padding-inline: 20px;
+  }
+  .calendar-grid {
+    overflow: hidden;
+  }
+  .calendar-day {
+    min-height: 80px;
+    padding: 3px;
+  }
+  .calendar-event {
+    font-size: 7px;
+    padding: 3px;
+    line-height: 1.5;
+  }
+  .calendar-weekday {
+    font-size: 8px;
+    padding: 8px 0;
+  }
+  .lesson-list {
+    grid-template-columns: 1fr;
+    width: 100%;
+    min-width: 0;
+  }
+  .auth-card h1 {
+    font-size: 32px;
+  }
+  .auth-content {
+    padding: 22px;
+  }
+  .calendar-controls {
+    align-items: start;
+  }
+  .calendar-controls h2 {
+    font-size: 21px;
+  }
+  .card {
+    padding: 22px;
+  }
+  .portal-content .page-heading {
+    margin-bottom: 25px;
+  }
+}

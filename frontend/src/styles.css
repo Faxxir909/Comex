@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@import "./styles/theme.css";
+@import "./styles/ui.css";
+@import "./styles/public.css";
+@import "./styles/portals.css";
+@import "./styles/responsive.css";

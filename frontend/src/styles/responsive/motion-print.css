@@ -1,0 +1,26 @@
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .header,
+  .footer,
+  .preview-bar,
+  .portal-sidebar,
+  .portal-topbar,
+  .button,
+  .toast,
+  .skip-link {
+    display: none !important;
+  }
+  .certificate {
+    break-inside: avoid;
+  }
+  .portal-shell {
+    display: block !important;
+  }
+}

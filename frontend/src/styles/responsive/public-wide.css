@@ -1,0 +1,144 @@
+@media (max-width: 1100px) {
+  .header {
+    padding-inline: 25px;
+    gap: 15px;
+  }
+  .nav {
+    gap: 12px;
+  }
+  .nav a {
+    font-size: 10px;
+  }
+  .site-width {
+    padding-inline: 30px;
+  }
+  .hero {
+    gap: 35px;
+  }
+  .line-card {
+    padding: 20px 16px;
+  }
+  .line-card h3 {
+    font-size: 20px;
+  }
+  .detail-layout {
+    gap: 35px;
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+  .course-body h3 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 800px) {
+  .header {
+    height: 74px;
+    padding-inline: 22px;
+  }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 105px;
+    left: 20px;
+    right: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 15px;
+    z-index: 30;
+    box-shadow: 0 15px 25px #102c3c1a;
+    border-radius: 7px;
+  }
+  .nav-open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  .nav a {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+  }
+  .header-access {
+    margin-left: auto;
+  }
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    padding-block: 40px;
+  }
+  .hero h1 {
+    font-size: 43px;
+  }
+  .global-scene {
+    height: 410px;
+  }
+  .scene-route {
+    left: 15px;
+    padding: 15px;
+    gap: 10px;
+  }
+  .scene-route strong {
+    font-size: 12px;
+  }
+  .scene-route > svg {
+    display: none;
+  }
+  .cargo-label {
+    font-size: 14px;
+    right: 15px;
+  }
+  .global-scene > svg {
+    right: -15px;
+    top: 50px;
+    width: 220px;
+  }
+  .line-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .line-card p {
+    min-height: 45px;
+  }
+  .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split {
+    gap: 30px;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lab-banner {
+    padding: 30px;
+  }
+  .lab-banner > svg {
+    width: 95px;
+  }
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .catalog-layout {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+  .enrollment-card {
+    position: static;
+  }
+  .section {
+    padding-block: 45px;
+  }
+  .section-heading {
+    flex-direction: column;
+    align-items: start;
+    gap: 20px;
+  }
+}

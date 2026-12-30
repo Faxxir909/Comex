@@ -1,0 +1,97 @@
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 21px;
+}
+
+.course-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.course-cover {
+  position: relative;
+  height: 180px;
+  display: block;
+  overflow: hidden;
+  background: #16483f;
+  color: #c2e8db;
+  background-image:
+    linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+.cover-ship {
+  background-color: #17394c;
+  color: #acc8da;
+}
+
+.cover-boxes {
+  background-color: #ded5c0;
+  color: #625135;
+}
+
+.course-cover > span:first-child {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.course-cover svg {
+  position: absolute;
+  right: 28px;
+  top: 38px;
+  transform: rotate(-10deg);
+}
+
+.cover-word {
+  position: absolute;
+  bottom: 22px;
+  left: 20px;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.course-body {
+  padding: 23px;
+}
+
+.course-body h3 {
+  font-size: 22px;
+  margin-block: 15px 12px;
+}
+
+.course-body > p {
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 76px;
+}
+
+.course-facts {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  padding-block: 16px;
+}
+
+.course-body > small {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.course-link {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 20px;
+  font-weight: 600;
+}

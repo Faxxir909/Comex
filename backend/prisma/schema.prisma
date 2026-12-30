@@ -1,0 +1,216 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  ACTIVE
+  DISABLED
+}
+
+enum CourseStatus {
+  DRAFT
+  COMING_SOON
+  PUBLISHED
+  FULL
+  ARCHIVED
+}
+
+enum ContactStatus {
+  OPEN
+  IN_REVIEW
+  RESPONDIDO
+  CLOSED
+}
+
+model Role {
+  id          String           @id @default(uuid())
+  code        String           @unique
+  name        String
+  users       UserRole[]
+  permissions RolePermission[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+}
+
+model Permission {
+  id        String           @id @default(uuid())
+  code      String           @unique
+  name      String
+  roles     RolePermission[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model UserRole {
+  userId String
+  roleId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role   @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@index([roleId])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model User {
+  id                    String                  @id @default(uuid())
+  email                 String                  @unique
+  passwordHash          String
+  name                  String
+  status                UserStatus              @default(ACTIVE)
+  emailVerifiedAt       DateTime?
+  lastLoginAt           DateTime?
+  roles                 UserRole[]
+  sessions              Session[]
+  emailVerificationTokens EmailVerificationToken[]
+  passwordResetTokens   PasswordResetToken[]
+  auditLogs             AuditLog[]
+  createdAt             DateTime                @default(now())
+  updatedAt             DateTime                @updatedAt
+
+  @@index([status])
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  ipAddress String?
+  userAgent String?
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([userId, expiresAt])
+}
+
+model EmailVerificationToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([userId, expiresAt])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(uuid())
+  userId    String
+  tokenHash String   @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@index([userId, expiresAt])
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  slug      String   @unique
+  title     String
+  courses   Course[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Course {
+  id          String           @id @default(uuid())
+  slug        String           @unique
+  title       String
+  summary     String
+  description String
+  status      CourseStatus     @default(DRAFT)
+  categoryId  String
+  category    Category         @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  syllabus    Json             @default("[]")
+  version     Int              @default(1)
+  publishedAt DateTime?
+  interests   CourseInterest[]
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  @@index([status, categoryId])
+}
+
+model Lead {
+  id        String           @id @default(uuid())
+  email     String           @unique
+  interests CourseInterest[]
+  consents  ConsentRecord[]
+  contacts  ContactRequest[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model CourseInterest {
+  id        String   @id @default(uuid())
+  leadId    String
+  courseId  String
+  lead      Lead     @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Restrict)
+  createdAt DateTime @default(now())
+
+  @@unique([leadId, courseId])
+  @@index([courseId])
+}
+
+model ConsentRecord {
+  id            String   @id @default(uuid())
+  leadId        String
+  purpose       String
+  policyVersion String
+  accepted      Boolean
+  marketing     Boolean  @default(false)
+  acceptedAt    DateTime @default(now())
+  withdrawnAt   DateTime?
+  lead          Lead     @relation(fields: [leadId], references: [id], onDelete: Restrict)
+
+  @@index([leadId, purpose])
+}
+
+model ContactRequest {
+  id        String        @id @default(uuid())
+  leadId    String?
+  email     String
+  category  String
+  message   String
+  status    ContactStatus @default(OPEN)
+  lead      Lead?         @relation(fields: [leadId], references: [id], onDelete: Restrict)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  actorId    String?
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String
+  entityType String
+  entityId   String
+  requestId  String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([actorId, createdAt])
+  @@index([entityType, entityId])
+}

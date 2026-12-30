@@ -1,0 +1,45 @@
+.ticket-message {
+  padding: 18px;
+  background: var(--off);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-block: 15px;
+  white-space: pre-wrap;
+}
+
+.ticket-message strong {
+  font-size: 12px;
+}
+
+.ticket-message p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.notification-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.notification-card.unread {
+  border-left: 3px solid var(--teal);
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.permissions-table input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--teal);
+}
+
+.mobile-only {
+  display: none;
+}

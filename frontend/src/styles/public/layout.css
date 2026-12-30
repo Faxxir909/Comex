@@ -1,0 +1,92 @@
+.preview-bar {
+  background: #102c3c;
+  color: #e1efed;
+  text-align: center;
+  min-height: 31px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  padding: 6px 20px;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+
+.demo-label {
+  font-size: 9px;
+  border-left: 1px solid #52717a;
+  padding-left: 20px;
+}
+
+.header {
+  height: 85px;
+  max-width: 1360px;
+  margin: auto;
+  padding: 0 40px;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.brand small {
+  font-size: 8px;
+  letter-spacing: 4px;
+  font-weight: 500;
+  display: block;
+  margin-top: 6px;
+}
+
+.brand-mark {
+  width: 37px;
+  height: 40px;
+  border-radius: 5px;
+  background: #102c3c;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+
+.nav {
+  display: flex;
+  gap: 19px;
+  align-items: center;
+}
+
+.nav a {
+  font-size: 11px;
+  font-weight: 600;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.nav [aria-current="page"] {
+  color: var(--teal);
+}
+
+.header-access {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--navy);
+  padding-block: 12px;
+}
+
+.menu-toggle {
+  display: none;
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  border: 0;
+}

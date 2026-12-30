@@ -1,0 +1,5 @@
+@import "./portals/auth.css";
+@import "./portals/shell.css";
+@import "./portals/calendar.css";
+@import "./portals/learning.css";
+@import "./portals/communication.css";

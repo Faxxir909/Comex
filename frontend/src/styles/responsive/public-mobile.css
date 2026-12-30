@@ -1,0 +1,198 @@
+@media (max-width: 560px) {
+  .site-width {
+    padding-inline: 22px;
+  }
+  .preview-bar {
+    font-size: 8px;
+    gap: 10px;
+    padding-inline: 10px;
+  }
+  .demo-label {
+    font-size: 7px;
+    padding-left: 10px;
+  }
+  .brand {
+    font-size: 21px;
+  }
+  .header-access {
+    font-size: 10px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 30px 35px;
+    gap: 30px;
+  }
+  .hero h1 {
+    font-size: 46px;
+    letter-spacing: -2px;
+    line-height: 1.07;
+  }
+  .hero-copy {
+    font-size: 15px;
+  }
+  .hero-footnote {
+    font-size: 12px;
+  }
+  .hero-actions {
+    gap: 10px;
+  }
+  .hero-actions .button {
+    font-size: 12px;
+    padding: 12px 14px;
+  }
+  .global-scene {
+    height: 350px;
+  }
+  .global-scene > svg {
+    right: 20px;
+    top: 40px;
+    width: 220px;
+    height: 220px;
+  }
+  .scene-route {
+    top: 150px;
+    left: 25px;
+  }
+  .scene-route > svg {
+    display: block;
+    width: 23px;
+  }
+  .cargo-label {
+    bottom: 40px;
+    font-size: 19px;
+    right: 25px;
+  }
+  .principles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 10px;
+    padding-block: 20px;
+  }
+  .principles span {
+    font-size: 10px;
+    gap: 7px;
+  }
+  .line-grid {
+    gap: 12px;
+  }
+  .line-card {
+    padding: 18px 14px;
+  }
+  .line-card h3 {
+    font-size: 19px;
+  }
+  .line-card h3 strong {
+    display: block;
+  }
+  .line-card p {
+    font-size: 12px;
+    min-height: 65px;
+  }
+  .card-link {
+    font-size: 10px;
+  }
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+  .course-body h3 {
+    font-size: 22px;
+  }
+  .course-body > p {
+    min-height: 0;
+  }
+  .split,
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .lab-banner {
+    padding: 28px;
+  }
+  .lab-banner > svg {
+    display: none;
+  }
+  .footer-grid {
+    gap: 30px 20px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    font-size: 10px;
+  }
+  .footer-bottom > div {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+  .filter-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 18px;
+    gap: 15px;
+  }
+  .filter-panel > .field:first-child,
+  .filter-panel > .button {
+    grid-column: 1/-1;
+  }
+  .page-heading {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .page-heading h1 {
+    font-size: 36px;
+    letter-spacing: -1.3px;
+  }
+  .table-toolbar {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+  .table-toolbar > .search {
+    flex-basis: 100%;
+  }
+  .table-toolbar > .field {
+    width: 100%;
+  }
+  .inline-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .certificate {
+    padding: 20px;
+  }
+  .certificate h2 {
+    font-size: 23px;
+  }
+  .modal-body {
+    padding: 22px;
+  }
+  .toast {
+    left: 15px;
+    right: 15px;
+    bottom: 15px;
+    max-width: none;
+  }
+  .line-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 15px;
+  }
+  .line-tabs a {
+    white-space: normal;
+  }
+  .enrollment-card {
+    padding: 22px;
+  }
+  .video-placeholder {
+    padding: 25px;
+    min-height: 280px;
+  }
+  .course-detail-heading h1 {
+    font-size: 40px;
+  }
+  .section-heading > p {
+    max-width: none;
+  }
+}

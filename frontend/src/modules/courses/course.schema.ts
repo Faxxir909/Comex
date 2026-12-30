@@ -1,0 +1,22 @@
+import { z } from "zod";
+export const courseSchema = z.object({
+  id: z.string(),
+  title: z.string().trim().min(5, "Ingresá un título de al menos 5 caracteres."),
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Usá un slug en minúsculas, sin espacios."),
+  category: z.string().min(1),
+  level: z.string().min(1),
+  modality: z.string().min(1),
+  weeks: z.number().int().min(1).max(104),
+  priceCents: z.number().int().min(0).max(10000000000),
+  status: z.enum(["Borrador", "Próximamente", "Publicado", "Sin cupos", "Archivado"]),
+  summary: z.string().trim().min(20, "La descripción debe tener al menos 20 caracteres."),
+  objectives: z.string().min(5),
+  requirements: z.string(),
+  competencies: z.string(),
+  audience: z.string(),
+  syllabus: z.array(z.string().min(1)).min(1),
+  teacherId: z.string(),
+  commissionId: z.string(),
+  cover: z.enum(["globe", "ship", "boxes"]),
+  hours: z.number().int().min(1),
+});

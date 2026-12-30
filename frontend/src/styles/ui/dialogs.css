@@ -1,0 +1,66 @@
+.modal {
+  border: 0;
+  border-radius: 10px;
+  padding: 0;
+  max-width: 640px;
+  width: calc(100% - 30px);
+  max-height: 90dvh;
+  color: var(--navy);
+  background: var(--surface);
+}
+
+.modal::backdrop {
+  background: #071e2dbb;
+  backdrop-filter: blur(3px);
+}
+
+.modal-body {
+  padding: 28px;
+}
+
+.modal-body > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  align-items: start;
+  margin-bottom: 25px;
+}
+
+.modal-body > header h2 {
+  font-size: 25px;
+}
+
+.modal-body > header button {
+  padding: 7px;
+  background: none;
+  border: 0;
+}
+
+.modal-body p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  max-width: 450px;
+  z-index: 90;
+  background: #102c3c;
+  color: #fff;
+  padding: 17px 20px;
+  border-radius: 7px;
+  box-shadow: 0 8px 25px #0002;
+  display: flex;
+  gap: 25px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.toast button {
+  border: 0;
+  color: white;
+  background: none;
+  font-size: 22px;
+}

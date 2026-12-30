@@ -1,0 +1,94 @@
+.table-toolbar {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: end;
+  margin-block: 20px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.search input {
+  width: 100%;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  min-width: 600px;
+}
+
+caption {
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 16px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 15px 18px;
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  background: var(--off);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+th button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+td p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+td small {
+  display: block;
+  color: var(--muted);
+  margin-top: 7px;
+}
+
+.row-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.row-actions button {
+  font-size: 12px;
+  min-height: 36px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 16px;
+  font-size: 12px;
+  margin-top: 18px;
+}
