@@ -2,9 +2,19 @@ import crypto from "node:crypto";
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
+import cookieParser from "cookie-parser";
+import { rateLimit } from "express-rate-limit";
 import { corsOrigins, env } from "./config/env.js";
 import { prisma } from "./config/database.js";
 import { errorMiddleware, HttpError } from "./middlewares/error.js";
+import { authRouter } from "./modules/auth/auth.routes.js";
+import { coursesRouter, adminCoursesRouter } from "./modules/courses/courses.routes.js";
+import {
+  interestsRouter,
+  contactsRouter,
+  adminCaptureRouter,
+} from "./modules/capture/capture.routes.js";
+import { integrationsRouter } from "./modules/integrations/integrations.routes.js";
 
 export function createApp() {
   const app = express();
@@ -21,6 +31,15 @@ export function createApp() {
       crossOriginResourcePolicy: { policy: "cross-origin" },
     }),
   );
+  app.use(cookieParser());
+  app.use(
+    rateLimit({
+      windowMs: 15 * 60 * 1000,
+      limit: 300,
+      standardHeaders: "draft-8",
+      legacyHeaders: false,
+    }),
+  );
   app.use(
     cors({
       origin(origin, callback) {
@@ -34,6 +53,13 @@ export function createApp() {
     }),
   );
   app.use(express.json({ limit: "1mb" }));
+  app.use("/api/v1/auth", authRouter);
+  app.use("/api/v1/courses", coursesRouter);
+  app.use("/api/v1/admin/courses", adminCoursesRouter);
+  app.use("/api/v1/interests", interestsRouter);
+  app.use("/api/v1/contact", contactsRouter);
+  app.use("/api/v1/admin/capture", adminCaptureRouter);
+  app.use("/api/v1/admin/integrations", integrationsRouter);
 
   app.get("/health", async (_request, response, next) => {
     try {

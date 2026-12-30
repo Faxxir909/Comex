@@ -13,6 +13,9 @@ Este registro corresponde a la aplicación `frontend` con npm y datos locales. L
 - Playwright: 15 recorridos persistentes aprobados en Chromium. Incluyen los recorridos iniciales y las ampliaciones de inscripción, pago, comprobante, duplicación, calificación, registro, recuperación, expiración, permisos, tablas, calendario, cuotas, recursos y adjuntos.
 - Backend: migración Prisma inicial aplicada sobre PostgreSQL local aislado; 13 tablas de dominio verificadas, además de la tabla de migraciones.
 - Backend: 3 pruebas Node aprobadas para health check con PostgreSQL real, 404 central y desconexión limpia de Prisma.
+- Backend: autenticación real, registro, sesión HttpOnly, `me`, logout CSRF y recuperación probados.
+- Backend: catálogo público, privacidad de borradores, captación y consulta persistente probados. Administración anónima rechazada.
+- Backend: MFA TOTP y cifrado de secreto probados de forma aislada.
 - Backend: migración desplegada y comprobada sobre Neon mediante Prisma. `GET /health` respondió 200 con `database: connected`; migración y 404 verificados.
 - Backend: TypeScript y compilación aprobados.
 - Backend: `npm audit` conserva 4 vulnerabilidades altas transitivas de Prisma/config; no se aplicó una actualización automática mayor ni `--force`.

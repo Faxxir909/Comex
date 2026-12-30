@@ -42,6 +42,3 @@ test("ruta desconocida devuelve NOT_FOUND", async () => {
   }
 });
 
-test("desconectar Prisma al finalizar", async () => {
-  await prisma.$disconnect();
-});

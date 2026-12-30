@@ -9,7 +9,8 @@ import { PasswordInput } from "./PasswordInput";
 import { registerSchema } from "./auth.schema";
 import { authService } from "./auth.service";
 import { Input, Check, Button } from "@/components/ui/primitives";
-import { DEMO_ENABLED } from "@/modules/demo/demo.config";
+import { DEMO_ENABLED, REAL_API_ENABLED } from "@/modules/demo/demo.config";
+import { apiClient, ApiClientError } from "@/services/api.client";
 type Values = z.infer<typeof registerSchema>;
 export function RegisterForm() {
   const [success, setSuccess] = useState(false);
@@ -30,13 +31,18 @@ export function RegisterForm() {
   return (
     <AuthLayout
       title={success ? "Tu registro demo está preparado." : "Empezá tu recorrido."}
-      description="Registro ficticio de alumno. No se crean credenciales reales ni se envían correos."
+      description={
+        REAL_API_ENABLED
+          ? "Registro real de alumno. Las credenciales se almacenan en el servidor."
+          : "Registro ficticio de alumno. No se crean credenciales reales ni se envían correos."
+      }
     >
       {success ? (
         <>
           <p className="success" role="status">
-            Registro simulado completado. La clave solo existe en memoria hasta recargar; nunca se
-            guarda en el navegador.
+            {REAL_API_ENABLED
+              ? "Cuenta creada. Podés iniciar sesión."
+              : "Registro simulado completado. La clave solo existe en memoria hasta recargar; nunca se guarda en el navegador."}
           </p>
           <Link className="button button-primary" href="/verificar-email">
             Ver confirmación de correo demo
@@ -48,13 +54,32 @@ export function RegisterForm() {
       ) : (
         <form
           className="form-stack"
-          onSubmit={form.handleSubmit((values) => {
+          onSubmit={form.handleSubmit(async (values) => {
             try {
+              if (REAL_API_ENABLED) {
+                await apiClient.register({
+                  name: `${values.name} ${values.surname}`,
+                  email: values.email,
+                  password: values.password,
+                  termsAccepted: values.terms,
+                  privacyAccepted: values.privacy,
+                  marketing: values.marketing,
+                });
+                setSuccess(true);
+                form.reset();
+                return;
+              }
               authService.register(values);
               setSuccess(true);
               form.reset();
             } catch (e) {
-              setError(e instanceof Error ? e.message : "No pudimos registrar el ejemplo.");
+              setError(
+                e instanceof ApiClientError
+                  ? e.message
+                  : e instanceof Error
+                    ? e.message
+                    : "No pudimos registrar el ejemplo.",
+              );
             }
           })}
         >
@@ -125,8 +150,8 @@ export function RegisterForm() {
               {error}
             </p>
           )}
-          <Button disabled={!DEMO_ENABLED || form.formState.isSubmitting}>
-            Crear cuenta ficticia
+          <Button disabled={(!DEMO_ENABLED && !REAL_API_ENABLED) || form.formState.isSubmitting}>
+            {REAL_API_ENABLED ? "Crear cuenta" : "Crear cuenta ficticia"}
           </Button>
           <Link className="text-link" href="/login">
             Ya tengo una cuenta de prueba

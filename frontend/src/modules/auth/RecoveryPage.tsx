@@ -7,7 +7,8 @@ import { PasswordInput } from "./PasswordInput";
 import { authService } from "./auth.service";
 import { passwordSchema } from "./auth.schema";
 import { Input, Button } from "@/components/ui/primitives";
-import { DEMO_ENABLED } from "@/modules/demo/demo.config";
+import { DEMO_ENABLED, REAL_API_ENABLED } from "@/modules/demo/demo.config";
+import { apiClient, ApiClientError } from "@/services/api.client";
 export function RecoveryPage({
   mode,
   email = "alumno@demo.example",
@@ -95,7 +96,7 @@ export function RecoveryPage({
       ) : (
         <form
           className="form-stack"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
             setError("");
             const form = new FormData(e.currentTarget);
@@ -104,7 +105,20 @@ export function RecoveryPage({
                 setError("Revisá el formato del correo ficticio.");
                 return;
               }
-              setSent(true);
+              if (REAL_API_ENABLED) {
+                try {
+                  await apiClient.forgotPassword(address);
+                  setSent(true);
+                } catch (error) {
+                  setError(
+                    error instanceof ApiClientError
+                      ? error.message
+                      : "No pudimos procesar la solicitud.",
+                  );
+                }
+              } else {
+                setSent(true);
+              }
             } else {
               const password = String(form.get("password"));
               const parsed = passwordSchema.safeParse(password);
@@ -116,8 +130,26 @@ export function RecoveryPage({
                 setError("Las claves no coinciden.");
                 return;
               }
-              authService.reset(address, password);
-              setSent(true);
+              if (REAL_API_ENABLED) {
+                const token = new URLSearchParams(window.location.search).get("token");
+                if (!token) {
+                  setError("El enlace no contiene un token válido.");
+                  return;
+                }
+                try {
+                  await apiClient.resetPassword(token, password);
+                  setSent(true);
+                } catch (error) {
+                  setError(
+                    error instanceof ApiClientError
+                      ? error.message
+                      : "No pudimos restablecer la contraseña.",
+                  );
+                }
+              } else {
+                authService.reset(address, password);
+                setSent(true);
+              }
             }
           }}
         >

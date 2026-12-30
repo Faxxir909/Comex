@@ -16,6 +16,8 @@ Ya existe web responsive, catálogo, tres fichas ilustrativas y cuatro líneas. 
 
 Actualización de Fase 2/3 local: existe un clúster PostgreSQL de desarrollo vacío y aislado en `localhost:55433`, una migración Prisma inicial aplicada y una API Express mínima con health check. No contiene datos reales ni usuarios institucionales. El frontend continúa utilizando su prototipo local hasta reemplazar sus servicios ficticios.
 
+Actualización real: Neon de desarrollo recibió las migraciones MVP0, autenticación real con Argon2id, sesiones HttpOnly, CSRF, MFA TOTP administrativo, catálogo público/administrativo y captación persistente. Mercado Pago, Resend, R2 y Moodle están preparados mediante variables de estado, pero no realizan operaciones externas. Las cuentas y contraseñas reales deben gestionarse fuera de Git.
+
 ## Puerta Fase 0
 
 Aprobar fuentes de verdad, proveedor de identidad y permisos; disponer de entornos separados y secretos; migración reproducible sobre base vacía; restauración inicial; mockups web/autogestión revisados en escritorio/móvil. Todo pendiente de ejecución salvo diseño y frontend existente.
