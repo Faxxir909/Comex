@@ -1,6 +1,6 @@
 # Datos — modelo inicial propuesto
 
-Estado parcial: migración MVP 0 aplicada sobre PostgreSQL local aislado en `localhost:55433`. No existe conexión Neon ni datos institucionales reales. La oferta actual usa archivos ilustrativos. Se implementarán solo las tablas del MVP 0. UUID para PK; timestamptz UTC para fechas; updated_at donde haya edición. Importes futuros numeric(14,2) con moneda ISO; nunca float.
+Estado parcial: migración MVP 0 aplicada sobre Neon en una base de desarrollo; el PostgreSQL local aislado en `localhost:55433` permanece disponible como alternativa. No existen datos institucionales reales. La oferta actual usa archivos ilustrativos. Se implementarán solo las tablas del MVP 0. UUID para PK; timestamptz UTC para fechas; updated_at donde haya edición. Importes futuros numeric(14,2) con moneda ISO; nunca float.
 
 ## ER MVP 0
 
